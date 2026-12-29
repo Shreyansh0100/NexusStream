@@ -94,6 +94,3 @@ See the architecture and demo guides for consumer groups, partitions, storage, a
 - This is not a production-hardened public service. The Control Center intentionally binds to loopback. Do not expose broker, Raft or metrics ports directly to the public internet.
 - Do not claim exactly-once processing, production-scale throughput, multi-host fault tolerance or a production deployment. Read the design notes before describing guarantees.
 
-## Project provenance
-
-This is an AI-assisted educational project. Understand and be able to explain the code you present; describe your own changes and experiments accurately. The interview guide identifies important implementation paths and limitations.
