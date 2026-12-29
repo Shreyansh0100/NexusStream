@@ -1,4 +1,4 @@
-# Three-minute recruiter walkthrough
+# NexusStream demo walkthrough
 
 This walkthrough is designed to show a real broker workflow, not just a dashboard full of numbers. Run it locally from the repository root. Stop other NexusStream processes first.
 
@@ -19,7 +19,7 @@ Open <http://127.0.0.1:8787>. The script starts three local broker processes and
 
 In the Producer Console, publish a small JSON event to a topic. Use a key if you want the broker to route it consistently. Explain the acknowledgement's topic, partition and offset.
 
-In the Consumer Console, poll the same topic and partition using the `recruiter-demo` group. Inspect the returned record, then commit the next offset. Poll again and show how the committed checkpoint affects what the consumer reads next.
+In the Consumer Console, poll the same topic and partition using the `nexus-demo` group. Inspect the returned record, then commit the next offset. Poll again and show how the committed checkpoint affects what the consumer reads next.
 
 These controls call the broker operations; the UI does not invent publish acknowledgements or consumer records.
 

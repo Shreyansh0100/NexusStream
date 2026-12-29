@@ -1,4 +1,4 @@
-# Design decisions and interview guide
+# Design decisions and implementation notes
 
 ## Write path
 An application calls put or batch. A TCP connection carries length and CRC32 followed by JSON. A pool retains up to 12 idle connections per address in each CLI process. The client caches the discovered leader. Redirects can be retried. After an ambiguous transport failure, a write may have committed. Retry it explicitly with the original ID. A batch is one ordered append to one partition. Ordering between concurrent producers follows acceptance order. A durable application should checkpoint progress after side effects and make downstream operations idempotent.

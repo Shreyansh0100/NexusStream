@@ -62,7 +62,7 @@ func TestStudioEventPlaygroundUsesBrokerOperations(t *testing.T) {
 		studioMux().ServeHTTP(w, req)
 		return w
 	}
-	created := post("/api/topics", `{"topic":"recruiter-orders","count":3}`)
+	created := post("/api/topics", `{"topic":"nexus-orders","count":3}`)
 	if created.Code != 201 {
 		t.Fatalf("create topic: %d %s", created.Code, created.Body.String())
 	}
@@ -80,12 +80,12 @@ func TestStudioEventPlaygroundUsesBrokerOperations(t *testing.T) {
 	if ack.Partition != partition("customer-42", 1) || ack.Offset != 0 {
 		t.Fatalf("unexpected broker acknowledgement: %+v", ack)
 	}
-	polled := post("/api/consume", `{"topic":"events","group":"recruiter-demo","part":0}`)
+	polled := post("/api/consume", `{"topic":"events","group":"nexus-demo","part":0}`)
 	if polled.Code != 200 || !strings.Contains(polled.Body.String(), `order.created`) {
 		t.Fatalf("poll: %d %s", polled.Code, polled.Body.String())
 	}
-	committed := post("/api/commit", `{"topic":"events","group":"recruiter-demo","part":0,"offset":1}`)
-	if committed.Code != 200 || state.Offsets["events/recruiter-demo/0"] != 1 {
+	committed := post("/api/commit", `{"topic":"events","group":"nexus-demo","part":0,"offset":1}`)
+	if committed.Code != 200 || state.Offsets["events/nexus-demo/0"] != 1 {
 		t.Fatalf("commit: %d %s", committed.Code, committed.Body.String())
 	}
 }

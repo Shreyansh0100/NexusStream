@@ -183,7 +183,7 @@ func studioMux() http.Handler {
 			return
 		}
 		if in.Group == "" {
-			in.Group = "recruiter-demo"
+			in.Group = "nexus-demo"
 		}
 		if !valid.MatchString(in.Group) || in.Part < 0 || in.Part > 15 {
 			studioJSON(w, 400, map[string]string{"error": "invalid consumer group or partition"})

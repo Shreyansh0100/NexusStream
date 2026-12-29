@@ -1,13 +1,13 @@
 # NexusStream Control Center
 
-The Go-embedded control center is a local operator and recruiter demo interface. It is served by `./ns studio` on `127.0.0.1:8787` and talks to the running broker processes. It is not a public admin API.
+The Go-embedded control center is a local operator demo interface. It is served by `./ns studio` on `127.0.0.1:8787` and talks to the running broker processes. It is not a public admin API.
 
 ## What is live
 
 - Cluster topology and replica telemetry come from broker `health` requests. The UI shows node role, Raft term, commit index and applied index.
 - Topic counts come from the leader state for each Raft group. Counts are retained records, not lifetime throughput.
 - Publishing calls the broker's existing `put` operation. A keyed event is routed by the broker's partition hash; the UI displays the actual partition and offset returned by the broker.
-- Consumer polling and commits use the existing `poll`, `lag` and `commit` operations. The demo consumer group is `recruiter-demo` by default.
+- Consumer polling and commits use the existing `poll`, `lag` and `commit` operations. The demo consumer group is `nexus-demo` by default.
 - Independent-partition mode is read/write against the existing `events` topic only. Creating topics is disabled in that mode because the partition experiment exposes a fixed topic layout.
 
 ## Start

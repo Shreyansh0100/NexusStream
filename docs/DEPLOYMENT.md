@@ -17,7 +17,7 @@ If `origin` already exists, inspect it with `git remote -v` and use `git remote 
 
 ## Hosting boundary
 
-The current Control Center deliberately binds to `127.0.0.1:8787`, rejects external Host values and calls the broker directly. It is a local developer/recruiter demo, not a hardened public admin API. The broker TCP listener, Raft peer listener and metrics endpoints also need a deliberate network/security design before internet exposure.
+The current Control Center deliberately binds to `127.0.0.1:8787`, rejects external Host values and calls the broker directly. It is a local developer demo, not a hardened public admin API. The broker TCP listener, Raft peer listener and metrics endpoints also need a deliberate network/security design before internet exposure.
 
 A free sleeping web service with ephemeral storage is not suitable for hosting a durable three-node Raft demo. The broker's state and Raft metadata need persistent storage, and this project's existing cluster launcher assumes three local broker processes. Do not claim a Render free deployment is a persistent distributed cluster.
 
@@ -25,7 +25,7 @@ A safe public presentation can start with a static project page and a short reco
 
 Before choosing a provider, verify its current persistent-disk, process supervision, inbound networking and pricing limits. The deployment manifests in this repository are experimental and do not by themselves provide a secure internet-facing service.
 
-## Local recruiter walkthrough
+## Local demo walkthrough
 
 1. Run `bash scripts/verify.sh` and then `bash scripts/studio.sh`.
 2. Show the live topology and explain leader/follower plus term, commit and applied indexes.
