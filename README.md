@@ -36,7 +36,7 @@ Open <http://127.0.0.1:8787> for the Control Center. The studio script starts th
 NexusStream/
 ├── .github/workflows/       # CI verification
 ├── deploy/nexus/            # Experimental Helm chart
-├── docs/                    # Architecture, design, demo and interview notes
+├── docs/                    # Architecture, design, demo 
 ├── scripts/                 # Local cluster, demo, failover and verification scripts
 ├── vendor/                  # Vendored Go dependencies
 ├── web/                     # Embedded Control Center assets
@@ -56,7 +56,6 @@ The Go implementation and its tests stay at the repository root because this is 
 - [Three-minute recruiter demo](docs/DEMO.md)
 - [Control Center guide and safety boundary](docs/CONTROL_CENTER.md)
 - [Design decisions and limitations](docs/DESIGN-NOTES.md)
-- [Interview preparation](docs/INTERVIEW.md)
 - [Independent partition experiment](docs/INDEPENDENT-PARTITIONS.md)
 - [Publishing and deployment notes](docs/DEPLOYMENT.md)
 
