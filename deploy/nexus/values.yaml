@@ -1,0 +1,3 @@
+image: nexusstream:local
+secretName: nexus-credentials
+storage: 2Gi

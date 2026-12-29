@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: {app: {{ .Release.Name }}}
+  ports:
+    - {name: clients, port: 7400}
+    - {name: peers, port: 7500}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  serviceName: {{ .Release.Name }}
+  replicas: 3
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: {app: {{ .Release.Name }}}
+  template:
+    metadata:
+      labels: {app: {{ .Release.Name }}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10001
+        runAsUser: 10001
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: broker
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: IfNotPresent
+          args: ["pod"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: clients, containerPort: 7400}
+            - {name: peers, containerPort: 7500}
+          env:
+            - name: NS_SERVICE
+              value: {{ .Release.Name | quote }}
+            - name: NS_CLUSTER
+              value: "1"
+            - name: NS_TOKEN
+              valueFrom:
+                secretKeyRef: {name: {{ .Values.secretName }}, key: token}
+          readinessProbe:
+            tcpSocket: {port: clients}
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: clients}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: {{ .Values.storage }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels: {app: {{ .Release.Name }}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  podSelector:
+    matchLabels: {app: {{ .Release.Name }}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: {{ .Release.Name }}}
+      ports:
+        - {port: 7500}
+        - {port: 7400}

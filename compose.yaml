@@ -1,0 +1,11 @@
+services:
+  broker:
+    build: .
+    environment:
+      NS_ADDR: 0.0.0.0:7400
+    ports:
+      - "127.0.0.1:7400:7400"
+    volumes:
+      - records:/data
+volumes:
+  records:

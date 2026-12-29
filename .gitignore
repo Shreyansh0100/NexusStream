@@ -1,0 +1,24 @@
+# Build outputs
+/ns
+/build/
+/dist/
+
+# Runtime data and local state
+/data/
+*.db
+*.bolt
+*.prof
+coverage.out
+*.nsa
+
+# Local secrets and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor / OS files
+.DS_Store
+.idea/
+.vscode/
